@@ -49,4 +49,3 @@ byId("spend").addEventListener("input",updateSpend);byId("growth").addEventListe
 ["initial","benefit","discount","years"].forEach(id=>byId(id).addEventListener("input",updateInvestment));
 window.addEventListener("resize",updateForecast);updateSpend();updateForecast();updateInvestment();
 
-byId("year").textContent=new Date().getFullYear();
