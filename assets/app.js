@@ -49,3 +49,43 @@ byId("spend").addEventListener("input",updateSpend);byId("growth").addEventListe
 ["initial","benefit","discount","years"].forEach(id=>byId(id).addEventListener("input",updateInvestment));
 window.addEventListener("resize",updateForecast);updateSpend();updateForecast();updateInvestment();
 
+
+// Each example is independent. Amounts are in millions of dollars.
+const usd=x=>(x<0?'−':'')+money(Math.abs(x),2);
+function scenario(id,category,title,question,inputs,note,calculate){
+ const card=document.createElement('article');
+ card.className='demo '+id;
+ card.innerHTML='<div class="demo-header"><span class="demo-type">'+category+'</span><h3>'+title+'</h3><p>'+question+'</p></div><div class="knobs"></div><div class="answer" aria-live="polite"></div><div class="sample-note">'+note+'</div><button type="button">Reset assumptions</button>';
+ byId('scenarios').append(card);
+ const sliders=inputs.map(([name,min,max,base,unit],i)=>{
+  const key=id+i, group=document.createElement('div');
+  group.innerHTML='<label class="control-label" for="'+key+'">'+name+'<output id="'+key+'val"></output></label><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" value="'+base+'">';
+  card.querySelector('.knobs').append(group);
+  const slider=byId(key);slider.addEventListener('input',refresh);return slider;
+ });
+ function refresh(){
+  const values=sliders.map((el,i)=>{byId(el.id+'val').textContent=el.value+inputs[i][4];return +el.value});
+  card.querySelector('.answer').innerHTML=calculate(...values);
+ }
+ card.querySelector('button').onclick=()=>{sliders.forEach(el=>el.value=el.defaultValue);refresh()};
+ refresh();
+}
+function pair(a,b,c,d){return '<div class="kpi-pair"><div><span>'+a+'</span><strong>'+b+'</strong></div><div><span>'+c+'</span><strong>'+d+'</strong></div></div>'}
+scenario('margin','PROFITABILITY','Price and cost sensitivity','How much of a price increase survives rising costs?',
+ [['Price change',-15,20,5,'%'],['Labor cost change',-10,30,8,'%'],['Other cost change',-10,30,4,'%']],
+ 'Fixed volume. Base revenue $50M, labor $20M and other cash operating costs $22M. Base EBITDA $8M.',
+ (price,labor,other)=>{const sales=50*(1+price/100),profit=sales-20*(1+labor/100)-22*(1+other/100);
+ return pair('EBITDA',usd(profit),'EBITDA margin',(100*profit/sales).toFixed(1)+'%')+pair('Change from base',usd(profit-8),'Price change to hold $8M',((.2*labor+.22*other)*2).toFixed(1)+'%')});
+scenario('cash','WORKING CAPITAL','Cash tied up in operations','What happens to cash when collection or payment timing changes?',
+ [['Collection period',10,100,45,' days'],['Supplier payment period',10,90,30,' days'],['Inventory holding period',0,90,15,' days']],
+ 'Annual credit sales $73M and cost of goods sold $36.5M. Steady purchases, 365 days. Cash impact compares with 45 collection, 30 payment and 15 inventory days.',
+ (a,b,c)=>{const wc=.2*a+.1*(c-b);return pair('Receivables',usd(.2*a),'Payables',usd(.1*b))+pair('Net operating capital',usd(wc),'Cash released / (used)',usd(7.5-wc))});
+scenario('plan','LONG-RANGE PLANNING','Five-year operating forecast','How fast can the team grow while maintaining operating margins?',
+ [['Annual revenue growth',-5,25,10,'%'],['Nonlabor cost growth',-5,20,5,'%'],['Net hires each year',0,50,12,'']],
+ 'USD millions. Starting revenue $50M, nonlabor costs $19M and 160 employees at $150K each. New hires start each year on day one. Payroll cost per person stays constant.',
+ (sales,cost,hires)=>{let rows='';
+ for(let i=1;i<=5;i++){
+ const rev=50*(1+sales/100)**i,staff=160+i*hires,expense=19*(1+cost/100)**i+.15*staff,earnings=rev-expense;
+ rows+='<tr><th scope="row">'+i+'</th>'+[staff,rev.toFixed(1),expense.toFixed(1),earnings.toFixed(1),(100*earnings/rev).toFixed(1)+'%'].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ }
+ return '<table aria-label="Five-year forecast in USD millions"><thead><tr><th>Year</th><th>Staff</th><th>Revenue</th><th>Costs</th><th>EBITDA</th><th>Margin</th></tr></thead><tbody>'+rows+'</tbody></table>'});

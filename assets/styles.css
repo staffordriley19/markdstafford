@@ -18,3 +18,18 @@
 .web-nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:650}.web-resume-hero{background:var(--navy);padding:55px 0;color:#fff}.web-resume-hero h1{font-size:clamp(2.35rem,4.8vw,4.2rem);line-height:1.11}.web-resume-hero p{color:#ccd7e0;margin:6px 0}.web-resume-tagline{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:650;color:var(--gold)!important;margin-top:16px!important}.web-resume-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.web-resume-content{max-width:1020px;padding-top:42px;padding-bottom:52px}.web-resume-section{padding:25px 0;border-bottom:1px solid var(--border)}.web-resume-section:last-child{border:0}.web-resume-section h2{font-size:1.42rem;letter-spacing:-.02em;margin-bottom:15px;color:var(--teal)}.web-resume-section p,.web-role li{font-size:15px;line-height:1.62}.web-role{margin-bottom:25px}.web-role:last-child{margin-bottom:0}.web-role h3,.web-target h3{font-size:1.12rem;letter-spacing:-.015em}.web-role p.web-date{font-size:13px;font-weight:600;margin:5px 0;color:var(--muted)}.web-role ul{margin:9px 0 0;padding-left:20px;color:#46596a}.web-role li{padding-left:2px;margin:6px 0}.web-role li::marker{color:var(--teal)}.web-skills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.web-skills li{background:var(--light);border:1px solid var(--border);padding:5px 10px;font-size:13px;color:var(--ink)}.web-education{display:grid;gap:12px}.web-education strong{color:var(--ink)}.web-target h3{margin:21px 0 12px}
 @media(max-width:780px){.web-resume-hero{padding:39px 0}.web-resume-content{padding-top:15px;padding-bottom:30px}.web-nav{gap:10px;font-size:11px}.web-nav .nav-contact{padding:9px 10px}.resume-actions{align-items:flex-start}.web-nav>a:first-child{display:none}.web-resume-actions .button{flex:1 1 auto;white-space:normal}}
 @media print{.header,.web-resume-actions,footer,.web-target{display:none}.web-resume-hero{background:white;color:black;padding:0}.web-resume-hero p,.web-resume-tagline{color:black!important}.web-resume-content{padding:0}.wrap{width:100%}.web-role{break-inside:avoid}.web-skills li{background:white}}
+
+@media(min-width:1051px){.expertise-grid{grid-template-columns:repeat(3,1fr)}}
+.hero-copy{max-width:860px}.hero-copy h1{font-size:clamp(2rem,5.45vw,4.95rem)}
+.expert-icon{font-size:17px;font-weight:bold}.expert h3{min-height:0}
+#scenarios{margin-top:20px}.plan{grid-column:1/-1}
+.plan .knobs{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+#scenarios .control-label{margin-top:9px}#scenarios .kpi-pair{margin:18px 0 10px}
+#scenarios button{display:block;color:var(--teal);font-weight:650;background:white;border:1px solid var(--border);padding:6px 13px;font-size:13px;margin-top:14px;cursor:pointer}
+#scenarios button:hover{background:#e8f3f1}
+.plan table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.plan th,.plan td{padding:9px;text-align:right;border-bottom:1px solid var(--border)}
+.plan th:first-child{text-align:left}.plan thead{background:var(--light)}.plan strong{color:var(--teal)}
+@media(max-width:780px){.plan .knobs{display:block}.hero-copy h1{font-size:8.1vw}.plan table{font-size:clamp(10px,2.8vw,14px)}.plan th,.plan td{padding:8px 1px}.hero .eyebrow{line-height:1.6}}
+#scenarios .sample-note{font-size:12px}.plan .knobs>*{min-width:0}
+@media(max-width:480px){#scenarios .kpi-pair{grid-template-columns:1fr 1fr;gap:8px}#scenarios .kpi-pair strong{font-size:1.1rem}#scenarios .kpi-pair span{font-size:11px}.hero-copy{min-width:0}.hero-copy h1{font-size:7.9vw}}
